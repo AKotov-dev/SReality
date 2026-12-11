@@ -74,4 +74,4 @@ http://localhost:2222/opyaGJ4IFD3cPVC3Ta/
 
 Таким образом, веб-интерфейс панели не требуется открывать для внешнего доступа.
 
-**P.S.** Автоматизировать подключение через туннель можно с помощью [MyTunnel](https://github.com/AKotov-dev/MyTunnel)
+**P.S.** Автоматизировать подключение через туннель можно с помощью [MyTunnel](https://github.com/AKotov-dev/MyTunnel).
