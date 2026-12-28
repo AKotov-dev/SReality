@@ -165,7 +165,7 @@ begin
     S.Add('  {');
     S.Add('    "type": "mixed",');
     S.Add('    "tag": "mixed-in",');
-    //    S.Add('    "listen": "127.0.0.1",');
+    S.Add('    "listen": "127.0.0.1",');
     S.Add('    "listen_port": 11080,');
     S.Add('    "set_system_proxy": true');
     S.Add('  }');
@@ -472,6 +472,7 @@ begin
     S.Add('  {');
     S.Add('    "type": "mixed",');
     S.Add('    "tag": "mixed-in",');
+    S.Add('    "listen": "127.0.0.1",');
     S.Add('    "listen_port": 11080,');
     S.Add('    "set_system_proxy": true');
 

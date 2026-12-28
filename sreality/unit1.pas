@@ -374,7 +374,7 @@ begin
   if VlessURI.StartsWith('mierus://') then
   begin
     CreateMierusConfig;
-    EXit;
+    Exit;
   end;
 
   //Проверка буфера на соответствие шаблону + reality
