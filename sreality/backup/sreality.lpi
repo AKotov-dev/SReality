@@ -4,7 +4,7 @@
     <Version Value="12"/>
     <General>
       <SessionStorage Value="InProjectDir"/>
-      <Title Value="Simple Reality v0.2 (RAW &amp; gRPC) [RU]"/>
+      <Title Value="Simple Reality v0.4 (RAW &amp; gRPC + Mierus) [RU]"/>
       <Scaled Value="True"/>
       <ResourceType Value="res"/>
       <UseXPManifest Value="True"/>

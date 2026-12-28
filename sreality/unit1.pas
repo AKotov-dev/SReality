@@ -36,7 +36,9 @@ type
     procedure QRBtnClick(Sender: TObject);
     procedure StartBtnClick(Sender: TObject);
     procedure StopBtnClick(Sender: TObject);
+    procedure CreateMierusConfig;
     procedure StartProcess(command: string);
+
 
   private
 
@@ -50,7 +52,7 @@ var
 resourcestring
 
   SImportSuccess = 'Configuration imported successfully...';
-  SNoMatchVLESS = 'The clipboard does not contain VLESS Reality configuration!';
+  SNoMatchVLESS = 'The clipboard does not contain VLESS Reality or Mierus configuration!';
   SFileExists = 'Configuration file exists! Overwrite?';
   SNoSupport = 'Transport not support! Use RAW (tcp) or gRPC!';
   SFlowRequires =
@@ -70,7 +72,9 @@ uses start_trd, service_state_trd;
 
 var
   fproto, ftype, fserver, fserver_port, fuuid, fserver_name, ffingerprint,
-  fpublic_key, fshort_id, fflow, fpath, fserviceName, fbookmark: string;
+  fpublic_key, fshort_id, fflow, fpath, fserviceName, fbookmark,
+  //mieru
+  fpassword, fmultiplexing, fport, fprofile, fprotocol: string;
 
   {$R *.lfm}
 
@@ -90,6 +94,132 @@ begin
     ExProcess.Execute;
   finally
     ExProcess.Free;
+  end;
+end;
+
+//Вставка URI (mierus://)
+procedure TMainForm.CreateMierusConfig;
+var
+  S: TStringList;
+  MierusURI: string;
+begin
+  MierusURI := Trim(ClipBoard.AsText);
+
+  //Получаем переменные
+  ParseV2RayURI(MierusURI);
+
+  //Перезаписать существующий конфиг?
+  if FileExists(GetUserDir + '.config/sreality/client.json') then
+    if MessageDlg(SFileExists, mtConfirmation, [mbYes, mbNo], 0) <> mrYes then Exit;
+
+  //Останов
+  StopBtn.Click;
+  Application.ProcessMessages;
+  LogMemo.Visible := True;
+  LogMemo.Clear;
+
+  //Показываем и сохраняем название соединения
+  Label3.Caption := fprofile;
+  IniPropStorage1.Save;
+
+  LogMemo.Append(SImportSuccess);
+
+  //Создаём файлы конфигураций
+  try
+    S := TStringList.Create;
+
+    //Сохраняем VlessURI для QR-кода
+    S.Text := MierusURI;
+    S.SaveToFile(GetUserDir + '.config/sreality/uri.txt');
+
+    S.Clear;
+
+    //Создаём новую конфигурацию
+    S.Add('{');
+    S.Add('"log": {');
+    S.Add('  "level": "info"');
+    S.Add('},');
+    S.Add('"dns": {');
+    S.Add('  "servers": [');
+    S.Add('    {');
+    S.Add('      "tag": "remote",');
+    S.Add('      "type": "udp",');
+    S.Add('      "server": "1.0.0.1",');
+    S.Add('      "detour": "proxy"');
+    S.Add('    },');
+    S.Add('    {');
+    S.Add('      "tag": "local",');
+    S.Add('      "type": "udp",');
+    S.Add('      "server": "8.8.4.4"');
+    S.Add('    }');
+    S.Add('  ],');
+    S.Add('  "rules": [');
+    S.Add('    {');
+    S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
+    S.Add('      "server": "local"');
+    S.Add('    }');
+    S.Add('  ],');
+    S.Add('  "final": "remote"');
+    S.Add('},');
+    S.Add('"inbounds": [');
+    S.Add('  {');
+    S.Add('    "type": "mixed",');
+    S.Add('    "tag": "mixed-in",');
+    S.Add('    "listen": "127.0.0.1",');
+    S.Add('    "listen_port": 11080,');
+    S.Add('    "set_system_proxy": true');
+    S.Add('  }');
+    S.Add('],');
+    S.Add('"outbounds": [');
+    S.Add('  {');
+    S.Add('    "type": "mieru",');
+    S.Add('    "tag": "proxy",');
+    S.Add('    "server": "' + fserver + '",');
+
+    if Pos('-', fport) > 0 then
+      S.Add('    "server_ports": ["' + fport + '"],')
+    else
+      S.Add('    "server_port": ' + fport + ',');
+
+    S.Add('    "transport": "' + fprotocol + '",');
+
+    S.Add('    "username": "' + fuuid + '",');
+    S.Add('    "password": "' + fpassword + '",');
+    S.Add('    "multiplexing": "' + fmultiplexing + '",');
+    S.Add('    "traffic_pattern": "GgQIARAK"');
+    S.Add('  },');
+    S.Add('  {');
+    S.Add('    "type": "direct",');
+    S.Add('    "tag": "direct"');
+    S.Add('  }');
+    S.Add('],');
+    S.Add('"route": {');
+    S.Add('  "default_domain_resolver": "remote",');
+    S.Add('  "rules": [');
+    S.Add('    {');
+    S.Add('      "action": "sniff"');
+    S.Add('    },');
+    S.Add('    {');
+    S.Add('      "protocol": "dns",');
+    S.Add('      "action": "hijack-dns"');
+    S.Add('    },');
+    S.Add('    {');
+    S.Add('      "ip_is_private": true,');
+    S.Add('      "outbound": "direct"');
+    S.Add('    },');
+    S.Add('    {');
+    S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
+    S.Add('      "outbound": "direct"');
+    S.Add('    }');
+    S.Add('  ],');
+    S.Add('  "final": "proxy"');
+    S.Add('}');
+    S.Add('}');
+
+    S.SaveToFile(GetUserDir + '.config/sreality/client.json');
+
+  finally
+    S.Free;
   end;
 end;
 
@@ -117,6 +247,12 @@ begin
   fpath := '';
   fserviceName := '';
   fbookmark := '';
+  // mierus
+  fport := '';
+  fmultiplexing := '';
+  fprofile := '';
+  fprotocol := '';
+  fpassword := '';
 
   // Выводим базовые значения ДО знака ?
   // protocol = vless
@@ -131,6 +267,9 @@ begin
   fbookmark := HTTPDecode(ParsedURI.Bookmark);
   // Если fbookmark пуст, пробуем из другого места
   if fbookmark = '' then fbookmark := HTTPDecode(ParsedURI.Document);
+
+  // mierus
+  fpassword := ParsedURI.Password;
 
   // Не используются в vless
   // WriteLn('Password: ', ParsedURI.Password); // То, что до @
@@ -172,6 +311,14 @@ begin
         if ParamName = 'path' then fpath := ParamValue;
         // serviceName
         if ParamName = 'serviceName' then fserviceName := ParamValue;
+        //mierus: //port
+        if ParamName = 'port' then fport := ParamValue;
+        //mierus: //multiplexing
+        if ParamName = 'multiplexing' then fmultiplexing := ParamValue;
+        //mierus: //profile
+        if ParamName = 'profile' then fprofile := ParamValue;
+        //mierus: //protocol
+        if ParamName = 'protocol' then fprotocol := ParamValue;
 
       end;
     finally
@@ -223,9 +370,15 @@ var
 begin
   VlessURI := Trim(ClipBoard.AsText);
 
+  //Построение конфига mierus://
+  if VlessURI.StartsWith('mierus://') then
+  begin
+    CreateMierusConfig;
+    EXit;
+  end;
+
   //Проверка буфера на соответствие шаблону + reality
-  if not VlessURI.StartsWith('vless://') or
-    (Pos('security=reality', VlessURI) = 0) then
+  if not VlessURI.StartsWith('vless://') or (Pos('security=reality', VlessURI) = 0) then
   begin
     MessageDlg(SNoMatchVLESS, mtWarning, [mbOK], 0);
     Exit;
@@ -296,12 +449,8 @@ begin
     S.Add('    {');
     S.Add('      "tag": "remote",');
     S.Add('      "type": "udp",');
-    S.Add('      "server": "1.0.0.1"');
-    S.Add('    },');
-    S.Add('    {');
-    S.Add('      "tag": "remote-fallback",');
-    S.Add('      "type": "udp",');
-    S.Add('      "server": "9.9.9.9"');
+    S.Add('      "server": "1.0.0.1",');
+    S.Add('      "detour": "proxy"');
     S.Add('    },');
     S.Add('    {');
     S.Add('      "tag": "local",');
@@ -312,7 +461,7 @@ begin
     S.Add('');
     S.Add('  "rules": [');
     S.Add('    {');
-    S.Add('      "domain_suffix": [".ru", ".xn--p1ai"],');
+    S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
     S.Add('      "server": "local"');
     S.Add('    }');
     S.Add('  ]');
@@ -323,6 +472,7 @@ begin
     S.Add('  {');
     S.Add('    "type": "mixed",');
     S.Add('    "tag": "mixed-in",');
+    S.Add('    "listen": "127.0.0.1",');
     S.Add('    "listen_port": 11080,');
     S.Add('    "set_system_proxy": true');
 
@@ -356,15 +506,6 @@ begin
     S.Add('        }');
     S.Add('      },');
 
-    // if ftype = '"httpupgrade"' then
-    // begin
-    //   S.Add('      "transport": {');
-    //   S.Add('          "type": "httpupgrade",');
-    //   S.Add('          "host": "www.nvidia.com",');
-    //   S.Add('          "path": ' + fpath);
-    //   S.Add('        },');
-    // end;
-
     if ftype = 'grpc' then
     begin
       S.Add('      "transport": {');
@@ -387,7 +528,7 @@ begin
     S.Add('');
     S.Add('  "rules": [');
     S.Add('    {');
-    S.Add('      "domain_suffix": [".ru", ".xn--p1ai"],');
+    S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
     S.Add('      "outbound": "direct"');
     S.Add('    }');
     S.Add('  ],');
@@ -397,7 +538,7 @@ begin
     S.Add('}');
     S.Add('}');
 
-    S.SaveToFile(GetUserDir + '.config/sreality/client.json')
+    S.SaveToFile(GetUserDir + '.config/sreality/client.json');
 
   finally
     S.Free;

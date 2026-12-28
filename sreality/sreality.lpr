@@ -19,7 +19,7 @@ uses
 
 begin
   RequireDerivedFormResource := True;
-  Application.Title:='Simple Reality v0.3 (RAW & gRPC) [RU]';
+  Application.Title:='Simple Reality v0.4 (RAW & gRPC) + Mierus [RU]';
   Application.Scaled:=True;
   {$PUSH}
   {$WARN 5044 OFF}

@@ -84,11 +84,6 @@ msgid "Configuration imported successfully..."
 msgstr "Конфигурация успешно импортирована..."
 
 #: unit1.sinvalidgrpcflow
-#, fuzzy
-#| msgid ""
-#| "\"Flow\" was detected during gRPC transport!\n"
-#| "\n"
-#| "The server configuration may not have been cleared after switching transports!"
 msgid ""
 "\"Flow\" was detected in the gRPC transport!\n"
 "\n"
@@ -100,8 +95,8 @@ msgstr ""
 
 #: unit1.snomatchvless
 msgctxt "unit1.snomatchvless"
-msgid "The clipboard does not contain VLESS Reality configuration!"
-msgstr "Буфер обмена не содержит конфигурацию VLESS Reality!"
+msgid "The clipboard does not contain VLESS Reality or Mierus configuration!"
+msgstr "Буфер обмена не содержит конфигурацию VLESS Reality или Mierus!"
 
 #: unit1.snosupport
 msgid "Transport not support! Use RAW (tcp) or gRPC!"

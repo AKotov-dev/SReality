@@ -79,7 +79,7 @@ msgstr ""
 
 #: unit1.snomatchvless
 msgctxt "unit1.snomatchvless"
-msgid "The clipboard does not contain VLESS Reality configuration!"
+msgid "The clipboard does not contain VLESS Reality or Mierus configuration!"
 msgstr ""
 
 #: unit1.snosupport
