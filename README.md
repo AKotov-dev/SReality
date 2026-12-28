@@ -35,8 +35,8 @@ Cоздать конфигурацию в панели [3X-UI](https://github.co
 При настройке gRPC не забываем указывать `Имя сервиса`, например - `grpc-service`, `Authority` не используется.
 </details>
 
-Байпас доменных зон `.ru` и `.рф` - **встроенный**. Глобальный прокси включается нажатием кнопки "Старт" (сервис enable, автозагрузка). При нажатии "Стоп" прокси отключается и снимается из автозагрузки (disable). Кнопка "QR" показывает код конфигурации для смартфона.
+Байпас доменных зон `.ru`, `.su` и `.рф` - **встроенный**. Глобальный прокси включается нажатием кнопки "Старт" (сервис enable, автозагрузка). При нажатии "Стоп" прокси отключается и снимается из автозагрузки (disable). Кнопка "QR" показывает код конфигурации для смартфона.
 
-На смартфонах удобно использовать [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases). В настройках не забываем менять Remote DNS и Direct DNS [на обычные](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/1176), например `1.1.1.1` или `8.8.8.8`.
+На смартфонах удобно использовать [Hiddify](https://github.com/hiddify/hiddify-app/releases).
 
 Похожие инструменты: [SS-Cloak](https://github.com/AKotov-dev/SS-Cloak), [HyBridge](https://github.com/AKotov-dev/HyBridge), [NaiveGUI](https://github.com/AKotov-dev/NaiveGUI).
