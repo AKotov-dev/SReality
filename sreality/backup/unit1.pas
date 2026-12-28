@@ -139,6 +139,8 @@ begin
     S.Add('"log": {');
     S.Add('  "level": "info"');
     S.Add('},');
+
+    S.Add('');
     S.Add('"dns": {');
     S.Add('  "servers": [');
     S.Add('    {');
@@ -161,6 +163,8 @@ begin
     S.Add('  ],');
     S.Add('  "final": "remote"');
     S.Add('},');
+
+    S.Add('');
     S.Add('"inbounds": [');
     S.Add('  {');
     S.Add('    "type": "mixed",');
@@ -170,6 +174,8 @@ begin
     S.Add('    "set_system_proxy": true');
     S.Add('  }');
     S.Add('],');
+
+    S.Add('');
     S.Add('"outbounds": [');
     S.Add('  {');
     S.Add('    "type": "mieru",');
@@ -193,6 +199,8 @@ begin
     S.Add('    "tag": "direct"');
     S.Add('  }');
     S.Add('],');
+
+    S.Add('');
     S.Add('"route": {');
     S.Add('  "default_domain_resolver": "remote",');
     S.Add('  "rules": [');
@@ -374,7 +382,7 @@ begin
   if VlessURI.StartsWith('mierus://') then
   begin
     CreateMierusConfig;
-    EXit;
+    Exit;
   end;
 
   //Проверка буфера на соответствие шаблону + reality
