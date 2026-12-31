@@ -151,8 +151,7 @@ begin
     S.Add('    },');
     S.Add('    {');
     S.Add('      "tag": "local",');
-    S.Add('      "type": "udp",');
-    S.Add('      "server": "8.8.4.4"');
+    S.Add('      "type": "local"');
     S.Add('    }');
     S.Add('  ],');
     S.Add('  "rules": [');
@@ -202,24 +201,17 @@ begin
 
     S.Add('');
     S.Add('"route": {');
-    S.Add('  "default_domain_resolver": "remote",');
+    S.Add('  "default_domain_resolver": "local",');
+
+    S.Add('');
     S.Add('  "rules": [');
-    S.Add('    {');
-    S.Add('      "action": "sniff"');
-    S.Add('    },');
-    S.Add('    {');
-    S.Add('      "protocol": "dns",');
-    S.Add('      "action": "hijack-dns"');
-    S.Add('    },');
-    S.Add('    {');
-    S.Add('      "ip_is_private": true,');
-    S.Add('      "outbound": "direct"');
-    S.Add('    },');
     S.Add('    {');
     S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
     S.Add('      "outbound": "direct"');
     S.Add('    }');
     S.Add('  ],');
+
+    S.Add('');
     S.Add('  "final": "proxy"');
     S.Add('}');
     S.Add('}');
