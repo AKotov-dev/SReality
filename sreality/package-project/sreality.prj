@@ -2,7 +2,7 @@
 name=sreality
 
 [VERSION]
-version=0.5
+version=0.6
 
 [RELEASE]
 release=0.mrx6
@@ -74,24 +74,28 @@ devtool=Lazarus
 toolversion=3.2
 
 [INFO]
-0=v0.5
-1=+ Improving DNS routing rules
-2=+ Preparing for the blocking of Google, Cloudflare, etc.
-3=+ Self-contained RPM package for Mageia-6+
-4=
-5=v0.4
-6=+ mbox v1.14.9
+0=v0.6
+1=+ Improvement of DNS configuration
+2=+ Self-contained RPM package for Mageia-6+
+3=
+4=v0.5
+5=+ Improving DNS routing rules
+6=+ Preparing for the blocking of Google, Cloudflare, etc.
 7=+ Self-contained RPM package for Mageia-6+
 8=
-9=v0.3
-10=+ sing-box-1.15.0-alpha.13-linux-amd64-musl
+9=v0.4
+10=+ mbox v1.14.9
 11=+ Self-contained RPM package for Mageia-6+
 12=
-13=v0.2
-14=+ Flow control when importing a RAW configuration
+13=v0.3
+14=+ sing-box-1.15.0-alpha.13-linux-amd64-musl
 15=+ Self-contained RPM package for Mageia-6+
 16=
-17=v0.1
-18=+ Initial release
-19=+ sing-box-1.13.13-linux-amd64-musl
-20=+ Self-contained RPM package for Mageia-6+
+17=v0.2
+18=+ Flow control when importing a RAW configuration
+19=+ Self-contained RPM package for Mageia-6+
+20=
+21=v0.1
+22=+ Initial release
+23=+ sing-box-1.13.13-linux-amd64-musl
+24=+ Self-contained RPM package for Mageia-6+
