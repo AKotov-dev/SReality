@@ -205,13 +205,18 @@ begin
 
     S.Add('');
     S.Add('  "rules": [');
-    S.Add('    {');
+    S.Add('  {');
+    S.Add('    "action": "sniff"');
+    S.Add('  },');
+    S.Add('  {');
+    S.Add('    "ip_is_private": true,');
+    S.Add('    "outbound": "direct"');
+    S.Add('  },');
+    S.Add('  {');
     S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
     S.Add('      "outbound": "direct"');
-    S.Add('    }');
+    S.Add('  }');
     S.Add('  ],');
-
-    S.Add('');
     S.Add('  "final": "proxy"');
     S.Add('}');
     S.Add('}');

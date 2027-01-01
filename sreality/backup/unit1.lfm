@@ -1,7 +1,7 @@
 object MainForm: TMainForm
-  Left = 557
+  Left = 319
   Height = 560
-  Top = 139
+  Top = 129
   Width = 793
   ActiveControl = StartBtn
   Caption = 'SReality'
