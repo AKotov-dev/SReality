@@ -144,23 +144,10 @@ begin
     S.Add('"dns": {');
     S.Add('  "servers": [');
     S.Add('    {');
-    S.Add('      "tag": "remote",');
-    S.Add('      "type": "udp",');
-    S.Add('      "server": "1.0.0.1",');
-    S.Add('      "detour": "proxy"');
-    S.Add('    },');
-    S.Add('    {');
     S.Add('      "tag": "local",');
     S.Add('      "type": "local"');
     S.Add('    }');
-    S.Add('  ],');
-    S.Add('  "rules": [');
-    S.Add('    {');
-    S.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
-    S.Add('      "server": "local"');
-    S.Add('    }');
-    S.Add('  ],');
-    S.Add('  "final": "remote"');
+    S.Add('  ]');
     S.Add('},');
 
     S.Add('');

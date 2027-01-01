@@ -1,5 +1,5 @@
 object MainForm: TMainForm
-  Left = 319
+  Left = 321
   Height = 560
   Top = 129
   Width = 793
