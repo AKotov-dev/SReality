@@ -2,7 +2,7 @@
 name=sreality
 
 [VERSION]
-version=0.6
+version=0.7
 
 [RELEASE]
 release=0.mrx6
@@ -74,28 +74,26 @@ devtool=Lazarus
 toolversion=3.2
 
 [INFO]
-0=v0.6
-1=+ Improvement of DNS configuration
+0=v0.7
+1=+ Preparing for the blocking of Google, Cloudflare, etc.
 2=+ Self-contained RPM package for Mageia-6+
-3=
-4=v0.5
-5=+ Improving DNS routing rules
-6=+ Preparing for the blocking of Google, Cloudflare, etc.
-7=+ Self-contained RPM package for Mageia-6+
-8=
-9=v0.4
-10=+ mbox v1.14.9
-11=+ Self-contained RPM package for Mageia-6+
-12=
-13=v0.3
-14=+ sing-box-1.15.0-alpha.13-linux-amd64-musl
-15=+ Self-contained RPM package for Mageia-6+
-16=
-17=v0.2
-18=+ Flow control when importing a RAW configuration
-19=+ Self-contained RPM package for Mageia-6+
-20=
-21=v0.1
-22=+ Initial release
-23=+ sing-box-1.13.13-linux-amd64-musl
-24=+ Self-contained RPM package for Mageia-6+
+3=+ Self-contained DEB package for Ubuntu-17+
+4=
+5=**Extended URI Parser**
+6=- This release introduces an extended URI parser with support for additional proxy configuration formats and transport schemes
+7=- For convenient configuration generation, see [Imugi-Panel](https://github.com/AKotov-dev/Imugi-Panel-RPM-DEB)
+8=> [!IMPORTANT]
+9=> Accurate system time (NTP) is required on both client and server, regardless of time zone; connections will fail if the time drift exceeds 4 minutes.
+10=
+11=v0.6
+12=+ Improvement of DNS configuration
+13=+ Self-contained RPM package for Mageia-6+
+14=
+15=v0.5
+16=+ Improving DNS routing rules
+17=+ Preparing for the blocking of Google, Cloudflare, etc.
+18=+ Self-contained RPM package for Mageia-6+
+19=
+20=v0.4
+21=+ mbox v1.14.9
+22=+ Self-contained RPM package for Mageia-6+
